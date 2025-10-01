@@ -1,0 +1,105 @@
+2025-10-01T21:30:22.5448067Z Container start method called.
+2025-10-01T21:30:22.5647469Z Establishing network.
+2025-10-01T21:30:22.5824603Z Pulling image: appsvc/node:20-lts_20250724.2.tuxprod.
+2025-10-01T21:30:29.6170006Z Container is starting.
+2025-10-01T21:30:29.6171132Z Establishing user namespace if not established already.
+2025-10-01T21:30:29.6172181Z Establishing network if not established already.
+2025-10-01T21:30:29.6173388Z Mounting volumes.
+2025-10-01T21:30:29.6182225Z Nested mountpoint 
+2025-10-01T21:30:29.6458637Z Nested mountpoint volatile/logs
+2025-10-01T21:30:29.7465795Z Nested mountpoint 
+2025-10-01T21:30:29.7922816Z Nested mountpoint 
+2025-10-01T21:30:29.7931032Z Nested mountpoint 
+2025-10-01T21:30:31.4138084Z Creating container.
+2025-10-01T21:30:31.4152405Z Creating pipes for streaming container io.
+2025-10-01T21:30:31.4255635Z Creating stdout named pipe at /podr/container/pipe/c083399fd301_lawadvisor-30288/stdout_e70e39bf7ee64e9fb092d21ecb158c47.
+2025-10-01T21:30:31.4524989Z Successfully created stdout named pipe at: /podr/container/pipe/c083399fd301_lawadvisor-30288/stdout_e70e39bf7ee64e9fb092d21ecb158c47.
+2025-10-01T21:30:31.4701422Z Opening named pipe /podr/container/pipe/c083399fd301_lawadvisor-30288/stdout_e70e39bf7ee64e9fb092d21ecb158c47 for reading in non-blocking mode.
+2025-10-01T21:30:31.4715536Z Successfully opened named pipe: /podr/container/pipe/c083399fd301_lawadvisor-30288/stdout_e70e39bf7ee64e9fb092d21ecb158c47.
+2025-10-01T21:30:31.4802861Z Successfully removed non-blocking flag from /podr/container/pipe/c083399fd301_lawadvisor-30288/stdout_e70e39bf7ee64e9fb092d21ecb158c47.
+2025-10-01T21:30:31.4810286Z Creating stderr named pipe at /podr/container/pipe/c083399fd301_lawadvisor-30288/stderr_c8d1c9a130ae455aa71294a4b28cd683.
+2025-10-01T21:30:31.4818153Z Successfully created stderr named pipe at: /podr/container/pipe/c083399fd301_lawadvisor-30288/stderr_c8d1c9a130ae455aa71294a4b28cd683.
+2025-10-01T21:30:31.4902841Z Opening named pipe /podr/container/pipe/c083399fd301_lawadvisor-30288/stderr_c8d1c9a130ae455aa71294a4b28cd683 for reading in non-blocking mode.
+2025-10-01T21:30:31.4998709Z Successfully opened named pipe: /podr/container/pipe/c083399fd301_lawadvisor-30288/stderr_c8d1c9a130ae455aa71294a4b28cd683.
+2025-10-01T21:30:31.5373075Z Successfully removed non-blocking flag from /podr/container/pipe/c083399fd301_lawadvisor-30288/stderr_c8d1c9a130ae455aa71294a4b28cd683.
+2025-10-01T21:30:31.5596884Z Creating container with image: appsvc/node:20-lts_20250724.2.tuxprod from registry: mcr.microsoft.com and fully qualified image name: mcr.microsoft.com/appsvc/node:20-lts_20250724.2.tuxprod
+2025-10-01T21:30:33.7824405Z Starting container: c083399fd301_lawadvisor-30288.
+2025-10-01T21:30:34.3146605Z Starting watchers and probes.
+2025-10-01T21:30:34.3930885Z Starting metrics collection.
+2025-10-01T21:30:34.4285789Z Container is running.
+2025-10-01T21:30:34.9371564Z Container start method finished after 12392 ms.
+2025-10-01T21:31:18.7399119Z Container has finished running with exit code: 1.
+2025-10-01T21:31:18.7409545Z Container is terminating. Grace period: 5 seconds.
+2025-10-01T21:31:18.7890101Z Stop and delete container. Retry count = 0
+2025-10-01T21:31:18.8057482Z Stopping container: c083399fd301_lawadvisor-30288.
+2025-10-01T21:31:18.9120275Z Deleting container: c083399fd301_lawadvisor-30288. Retry count = 0
+2025-10-01T21:31:19.2759173Z Container spec TerminationMessagePolicy  path 
+2025-10-01T21:31:19.2929427Z Container is terminated. Total time elapsed: 510 ms.
+2025-10-01T21:31:19.2962457Z Site container: lawadvisor-30288 terminated during site startup.
+2025-10-01T21:31:19.3059725Z Site startup probe failed after 44.178853 seconds.
+2025-10-01T21:31:19.3946545Z Failed to start site. Revert by stopping site.
+2025-10-01T21:31:19.4321331Z Site: lawadvisor-30288 stopped.
+2025-10-01T21:31:27.293Z INFO  - Starting container for site
+2025-10-01T21:31:27.295Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_79e79c1a -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:31:27.296Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:31:32.035Z INFO  - Initiating warmup request to container lawadvisor-30288_0_79e79c1a for site lawadvisor-30288
+2025-10-01T21:31:55.959Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_79e79c1a. Elapsed time = 23.9144622 sec
+2025-10-01T21:32:06.851Z ERROR - Container lawadvisor-30288_0_79e79c1a for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:32:06.901Z ERROR - Container lawadvisor-30288_0_79e79c1a didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:32:07.007Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:32:19.681Z INFO  - Starting container for site
+2025-10-01T21:32:19.687Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_b3f5e547 -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:32:19.688Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:32:27.455Z INFO  - Initiating warmup request to container lawadvisor-30288_0_b3f5e547 for site lawadvisor-30288
+2025-10-01T21:32:49.222Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_b3f5e547. Elapsed time = 21.7669964 sec
+2025-10-01T21:33:08.015Z ERROR - Container lawadvisor-30288_0_b3f5e547 for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:33:08.166Z ERROR - Container lawadvisor-30288_0_b3f5e547 didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:33:08.229Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:33:14.378Z INFO  - Starting container for site
+2025-10-01T21:33:14.386Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_9ea32aee -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:33:14.388Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:33:17.824Z INFO  - Initiating warmup request to container lawadvisor-30288_0_9ea32aee for site lawadvisor-30288
+2025-10-01T21:33:38.635Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_9ea32aee. Elapsed time = 20.810585 sec
+2025-10-01T21:33:56.457Z ERROR - Container lawadvisor-30288_0_9ea32aee for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:33:56.559Z ERROR - Container lawadvisor-30288_0_9ea32aee didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:33:56.653Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:34:12.086Z INFO  - Starting container for site
+2025-10-01T21:34:12.103Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_037e2177 -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:34:12.105Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:34:23.554Z INFO  - Initiating warmup request to container lawadvisor-30288_0_037e2177 for site lawadvisor-30288
+2025-10-01T21:34:42.981Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_037e2177. Elapsed time = 19.4261884 sec
+2025-10-01T21:35:02.005Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_037e2177. Elapsed time = 38.4503523 sec
+2025-10-01T21:35:18.630Z ERROR - Container lawadvisor-30288_0_037e2177 for site lawadvisor-30288 is not running, failing site start
+2025-10-01T21:35:18.704Z ERROR - Container lawadvisor-30288_0_037e2177 didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:35:18.803Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:37:47.587Z INFO  - Starting container for site
+2025-10-01T21:37:47.590Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_fda9af27 -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:37:47.591Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:37:51.551Z INFO  - Initiating warmup request to container lawadvisor-30288_0_fda9af27 for site lawadvisor-30288
+2025-10-01T21:38:13.580Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_fda9af27. Elapsed time = 22.0307313 sec
+2025-10-01T21:38:21.860Z ERROR - Container lawadvisor-30288_0_fda9af27 for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:38:21.995Z ERROR - Container lawadvisor-30288_0_fda9af27 didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:38:22.070Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:41:08.539Z INFO  - Starting container for site
+2025-10-01T21:41:08.541Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_6f29dfbf -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:41:08.542Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:41:12.196Z INFO  - Initiating warmup request to container lawadvisor-30288_0_6f29dfbf for site lawadvisor-30288
+2025-10-01T21:41:29.331Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_6f29dfbf. Elapsed time = 17.134226 sec
+2025-10-01T21:41:37.481Z ERROR - Container lawadvisor-30288_0_6f29dfbf for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:41:37.511Z ERROR - Container lawadvisor-30288_0_6f29dfbf didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:41:37.541Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.
+2025-10-01T21:44:32.415Z INFO  - Starting container for site
+2025-10-01T21:44:32.418Z INFO  - docker run -d --expose=3000 --name lawadvisor-30288_0_00947a38 -e WEBSITE_USE_DIAGNOSTIC_SERVER=true -e PORT=3000 -e WEBSITES_PORT=3000 -e WEBSITE_SITE_NAME=lawadvisor-30288 -e WEBSITE_AUTH_ENABLED=False -e WEBSITE_ROLE_INSTANCE_ID=0 -e WEBSITE_HOSTNAME=lawadvisor-30288.azurewebsites.net -e WEBSITE_INSTANCE_ID=1ce2b590f32e4f83f46dfc1dedd1c5d277dc36b3eed53049b9a01fd6f60350c1 appsvc/node:20-lts_20250724.2.tuxprod 
+2025-10-01T21:44:32.424Z INFO  - Logging is not enabled for this container.
+Please use https://aka.ms/linux-diagnostics to enable logging to see container logs here.
+2025-10-01T21:44:35.597Z INFO  - Initiating warmup request to container lawadvisor-30288_0_00947a38 for site lawadvisor-30288
+2025-10-01T21:44:52.295Z INFO  - Waiting for response to warmup request for container lawadvisor-30288_0_00947a38. Elapsed time = 16.6984136 sec
+2025-10-01T21:45:09.823Z ERROR - Container lawadvisor-30288_0_00947a38 for site lawadvisor-30288 has exited, failing site start
+2025-10-01T21:45:09.839Z ERROR - Container lawadvisor-30288_0_00947a38 didn't respond to HTTP pings on port: 3000. Failing site start. See container logs for debugging.
+2025-10-01T21:45:09.887Z INFO  - Stopping site lawadvisor-30288 because it failed during startup.

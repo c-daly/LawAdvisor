@@ -1,0 +1,135 @@
+2025-10-01T21:38:27.9085217Z,Updating submodules.,15a44b43-7663-4c0e-8f73-25ce199af891,0
+2025-10-01T21:38:29.1336623Z,Preparing deployment for commit id 'b28b9aa6-f'.,03a6ad0d-fe9d-465d-8f8a-94b9ea2eeaf4,0
+2025-10-01T21:38:29.7497829Z,PreDeployment: context.CleanOutputPath False,7d82f5b8-3556-4344-b507-77249bbd0b61,0
+2025-10-01T21:38:29.9158297Z,PreDeployment: context.OutputPath /home/site/wwwroot,c3730b0c-999d-460f-ac97-2ccded958774,0
+2025-10-01T21:38:30.1550561Z,Running build. Project type: OneDeploy,70a2c846-ed2d-4853-981c-7756bb28aa82,0
+2025-10-01T21:38:30.3387062Z,Copying the manifest,127bf417-9f2e-4b63-9768-9722ed873cf7,0
+2025-10-01T21:38:30.5964395Z,Running deployment command...,d0b16700-84fc-4a7b-baa3-096469270949,0
+	2025-10-01T21:38:30.6359567Z,Command: /opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False False  ,,0
+	2025-10-01T21:38:30.7975720Z,Run rsync from: /tmp/zipdeploy/extracted/ to: /home/site/wwwroot/ in 8 parallel threads,,0
+	2025-10-01T21:38:30.8440520Z,Delete options: clean=False&comma; use manifest=False&comma; directory to ignore=,,0
+	2025-10-01T21:38:30.8625015Z,Prev manifest = /home/site/deployments/1706e41f-4ae7-49b5-9d2d-237d933de2f1/manifest and next /home/site/deployments/b28b9aa6-fbd3-4a73-bb73-5fb501e7eb51/manifest,,0
+	2025-10-01T21:38:30.8804920Z,Cleaning up /tmp//filelist.txt and /tmp//splits,,0
+	2025-10-01T21:38:30.8969411Z,Creating a list of all files at /tmp//filelist.txt,,0
+	2025-10-01T21:38:30.9138849Z,No directory to exclude.,,0
+	2025-10-01T21:38:31.0631497Z,Created /tmp//filelist.txt. Total number of files to be synced = 6.,,0
+	2025-10-01T21:38:31.1251168Z,Created batches from the list of files. Processing 1 files in each thread,,0
+	2025-10-01T21:38:31.2202793Z,Running rsync for filelist /tmp//splits/split.aa from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.3463887Z,Running rsync for filelist /tmp//splits/split.ab from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.4120558Z,Running rsync for filelist /tmp//splits/split.ac from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.4998521Z,Running rsync for filelist /tmp//splits/split.ad from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.6369537Z,Running rsync for filelist /tmp//splits/split.af from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.7990778Z,Running rsync for filelist /tmp//splits/split.ae from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2025-10-01T21:38:31.8870008Z,,,0
+	2025-10-01T21:38:31.9116023Z,Number of files: 2 (reg: 1&comma; dir: 1),,0
+	2025-10-01T21:38:31.9346964Z,Number of created files: 0,,0
+	2025-10-01T21:38:31.9553533Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:31.9736805Z,Number of regular files transferred: 0,,0
+	2025-10-01T21:38:31.9951201Z,Total file size: 24.96K bytes,,0
+	2025-10-01T21:38:32.0106151Z,Total transferred file size: 0 bytes,,0
+	2025-10-01T21:38:32.0311527Z,Literal data: 0 bytes,,0
+	2025-10-01T21:38:32.0518050Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:32.1397207Z,File list size: 0,,0
+	2025-10-01T21:38:32.1727977Z,File list generation time: 0.001 seconds,,0
+	2025-10-01T21:38:32.1918974Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:32.2122793Z,Total bytes sent: 145,,0
+	2025-10-01T21:38:32.2299306Z,Total bytes received: 22,,0
+	2025-10-01T21:38:32.2527708Z,,,0
+	2025-10-01T21:38:32.2695300Z,sent 145 bytes  received 22 bytes  334.00 bytes/sec,,0
+	2025-10-01T21:38:32.2892847Z,total size is 24.96K  speedup is 149.44,,0
+	2025-10-01T21:38:32.3101661Z,,,0
+	2025-10-01T21:38:32.3268650Z,Number of files: 1 (reg: 1),,0
+	2025-10-01T21:38:32.3494365Z,Number of created files: 0,,0
+	2025-10-01T21:38:32.3737509Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:32.4005387Z,Number of regular files transferred: 1,,0
+	2025-10-01T21:38:32.4220303Z,Total file size: 784 bytes,,0
+	2025-10-01T21:38:32.4668582Z,Total transferred file size: 784 bytes,,0
+	2025-10-01T21:38:32.4957551Z,Literal data: 784 bytes,,0
+	2025-10-01T21:38:32.5183385Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:32.5393141Z,File list size: 0,,0
+	2025-10-01T21:38:32.5675764Z,File list generation time: 0.001 seconds,,0
+	2025-10-01T21:38:32.5876499Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:32.6086265Z,Total bytes sent: 567,,0
+	2025-10-01T21:38:32.6274683Z,Total bytes received: 35,,0
+	2025-10-01T21:38:32.6461883Z,,,0
+	2025-10-01T21:38:32.6638924Z,sent 567 bytes  received 35 bytes  1.20K bytes/sec,,0
+	2025-10-01T21:38:32.6866381Z,total size is 784  speedup is 1.30,,0
+	2025-10-01T21:38:32.7076496Z,Attempt 1: Rsync for filelist /tmp//splits/split.ae completed with exit code 0,,0
+	2025-10-01T21:38:32.7566672Z,Attempt 1: Rsync for filelist /tmp//splits/split.af completed with exit code 0,,0
+	2025-10-01T21:38:32.7847963Z,,,0
+	2025-10-01T21:38:32.8026734Z,Number of files: 2 (reg: 1&comma; dir: 1),,0
+	2025-10-01T21:38:32.8264886Z,Number of created files: 0,,0
+	2025-10-01T21:38:32.8462798Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:32.8666822Z,Number of regular files transferred: 1,,0
+	2025-10-01T21:38:32.8876696Z,Total file size: 7.52K bytes,,0
+	2025-10-01T21:38:32.9075652Z,Total transferred file size: 7.52K bytes,,0
+	2025-10-01T21:38:32.9276893Z,Literal data: 7.52K bytes,,0
+	2025-10-01T21:38:32.9553506Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:32.9749145Z,File list size: 0,,0
+	2025-10-01T21:38:32.9956737Z,File list generation time: 0.010 seconds,,0
+	2025-10-01T21:38:33.0159395Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:33.0376508Z,Total bytes sent: 2.25K,,0
+	2025-10-01T21:38:33.0591641Z,Total bytes received: 38,,0
+	2025-10-01T21:38:33.0907894Z,,,0
+	2025-10-01T21:38:33.1082024Z,sent 2.25K bytes  received 38 bytes  4.57K bytes/sec,,0
+	2025-10-01T21:38:33.1300124Z,total size is 7.52K  speedup is 3.29,,0
+	2025-10-01T21:38:33.1516385Z,Attempt 1: Rsync for filelist /tmp//splits/split.ac completed with exit code 0,,0
+	2025-10-01T21:38:33.1924360Z,,,0
+	2025-10-01T21:38:33.5036694Z,Number of files: 3 (reg: 1&comma; dir: 2),,0
+	2025-10-01T21:38:33.5261159Z,Number of created files: 0,,0
+	2025-10-01T21:38:33.5476502Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:33.5678521Z,Number of regular files transferred: 1,,0
+	2025-10-01T21:38:33.5871738Z,Total file size: 16.41K bytes,,0
+	2025-10-01T21:38:33.6083648Z,Total transferred file size: 16.41K bytes,,0
+	2025-10-01T21:38:33.6295869Z,Literal data: 16.41K bytes,,0
+	2025-10-01T21:38:33.6487525Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:33.6710496Z,File list size: 0,,0
+	2025-10-01T21:38:33.6926610Z,File list generation time: 0.017 seconds,,0
+	2025-10-01T21:38:33.7118329Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:33.7316289Z,Total bytes sent: 3.50K,,0
+	2025-10-01T21:38:33.7519645Z,Total bytes received: 41,,0
+	2025-10-01T21:38:33.7782518Z,,,0
+	2025-10-01T21:38:33.7967035Z,sent 3.50K bytes  received 41 bytes  7.07K bytes/sec,,0
+	2025-10-01T21:38:33.8218082Z,total size is 16.41K  speedup is 4.64,,0
+	2025-10-01T21:38:33.8414036Z,Attempt 1: Rsync for filelist /tmp//splits/split.aa completed with exit code 0,,0
+	2025-10-01T21:38:33.8674409Z,,,0
+	2025-10-01T21:38:33.8861636Z,Number of files: 3 (reg: 1&comma; dir: 2),,0
+	2025-10-01T21:38:33.9058380Z,Number of created files: 0,,0
+	2025-10-01T21:38:33.9292975Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:33.9567026Z,Number of regular files transferred: 1,,0
+	2025-10-01T21:38:33.9755141Z,Total file size: 24.96K bytes,,0
+	2025-10-01T21:38:33.9971151Z,Total transferred file size: 24.96K bytes,,0
+	2025-10-01T21:38:34.0241704Z,Literal data: 24.96K bytes,,0
+	2025-10-01T21:38:34.0930015Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:34.1463025Z,File list size: 0,,0
+	2025-10-01T21:38:34.1846275Z,File list generation time: 0.020 seconds,,0
+	2025-10-01T21:38:34.2061636Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:34.2353877Z,Total bytes sent: 6.28K,,0
+	2025-10-01T21:38:34.2527091Z,Total bytes received: 41,,0
+	2025-10-01T21:38:34.2720725Z,,,0
+	2025-10-01T21:38:34.3194888Z,sent 6.28K bytes  received 41 bytes  12.64K bytes/sec,,0
+	2025-10-01T21:38:34.3421971Z,total size is 24.96K  speedup is 3.95,,0
+	2025-10-01T21:38:34.3730384Z,Attempt 1: Rsync for filelist /tmp//splits/split.ab completed with exit code 0,,0
+	2025-10-01T21:38:34.4103298Z,,,0
+	2025-10-01T21:38:34.4277790Z,Number of files: 1 (reg: 1),,0
+	2025-10-01T21:38:34.4497590Z,Number of created files: 0,,0
+	2025-10-01T21:38:34.4697867Z,Number of deleted files: 0,,0
+	2025-10-01T21:38:34.4888309Z,Number of regular files transferred: 1,,0
+	2025-10-01T21:38:34.5078454Z,Total file size: 81.91K bytes,,0
+	2025-10-01T21:38:34.5459183Z,Total transferred file size: 81.91K bytes,,0
+	2025-10-01T21:38:34.6242032Z,Literal data: 81.91K bytes,,0
+	2025-10-01T21:38:34.6736532Z,Matched data: 0 bytes,,0
+	2025-10-01T21:38:34.7296668Z,File list size: 0,,0
+	2025-10-01T21:38:34.7500779Z,File list generation time: 0.001 seconds,,0
+	2025-10-01T21:38:34.7699376Z,File list transfer time: 0.000 seconds,,0
+	2025-10-01T21:38:34.8200816Z,Total bytes sent: 20.69K,,0
+	2025-10-01T21:38:34.8395945Z,Total bytes received: 35,,0
+	2025-10-01T21:38:34.8583044Z,,,0
+	2025-10-01T21:38:34.8753387Z,sent 20.69K bytes  received 35 bytes  41.44K bytes/sec,,0
+	2025-10-01T21:38:34.8986176Z,total size is 81.91K  speedup is 3.95,,0
+	2025-10-01T21:38:34.9201874Z,Attempt 1: Rsync for filelist /tmp//splits/split.ad completed with exit code 0,,0
+	2025-10-01T21:38:34.9375912Z,Completed successfully in 1 seconds,,0
+2025-10-01T21:38:35.1055529Z,Build completed succesfully.,dcbb19c8-48fe-4ef1-9189-4246585e9c10,0
+2025-10-01T21:38:35.2449323Z,Running post deployment command(s)...,db3d5686-51b9-4c45-b92b-c254c564cb80,0
+2025-10-01T21:38:35.4652061Z,Triggering container recycle for OneDeploy by adding/updating restartTrigger.txt to the site root path,cf93a4a7-85b4-4a1c-8bda-9df6ca8b9846,0
+2025-10-01T21:38:35.7105133Z,Deployment successful. deployer = OneDeploy deploymentPath = OneDeploy,161ec22c-8270-46a2-a05e-db747dd1f5a7,0

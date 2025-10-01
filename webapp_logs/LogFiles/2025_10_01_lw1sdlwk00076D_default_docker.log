@@ -1,0 +1,476 @@
+2025-10-01T21:31:29.782716892Z    _____                               
+2025-10-01T21:31:29.783056995Z   /  _  \ __________ _________   ____  
+2025-10-01T21:31:29.783069395Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:31:29.783072495Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:31:29.783074895Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:31:29.783077295Z         \/      \/                  \/ 
+2025-10-01T21:31:29.783079595Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:31:29.783081895Z 
+2025-10-01T21:31:29.783083995Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:31:29.783086195Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:31:29.783088295Z NodeJS Version : v20.19.3
+2025-10-01T21:31:29.783090495Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:31:29.783092695Z 
+2025-10-01T21:31:35.088184547Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:31:35.116288027Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:31:35.200734670Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:31:52.122814009Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:31:52.509906963Z 4 added, 0 removed; done.
+2025-10-01T21:31:52.509936063Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:31:52.509941163Z done.
+2025-10-01T21:31:52.509944763Z CA certificates copied and updated successfully.
+2025-10-01T21:31:52.785844310Z Starting periodic command scheduler: cron.
+2025-10-01T21:31:52.990988352Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:31:52.991030952Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:31:52.991036752Z Build Operation ID: 48517e01-cd41-4c07-949c-6f72887f7d60
+2025-10-01T21:31:53.288831517Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:31:53.401740440Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:31:53.464720867Z Running #!/bin/sh
+2025-10-01T21:31:53.464765968Z 
+2025-10-01T21:31:53.464770468Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:31:53.464774368Z cd "/home/site/wwwroot"
+2025-10-01T21:31:53.464777868Z 
+2025-10-01T21:31:53.464781168Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:31:53.464784868Z if [ -z "$PORT" ]; then
+2025-10-01T21:31:53.464788368Z 		export PORT=8080
+2025-10-01T21:31:53.464792068Z fi
+2025-10-01T21:31:53.465439175Z 
+2025-10-01T21:31:53.465443175Z npm start
+2025-10-01T21:31:55.390545706Z npm info using npm@10.9.2
+2025-10-01T21:31:55.391281912Z npm info using node@v20.19.3
+2025-10-01T21:32:02.279804983Z 
+2025-10-01T21:32:02.279875984Z > lawadvisor@0.1.0 start
+2025-10-01T21:32:02.279882584Z > node dist/app.js
+2025-10-01T21:32:02.279885684Z 
+2025-10-01T21:32:05.717993670Z node:internal/modules/esm/resolve:873
+2025-10-01T21:32:05.718880679Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:32:05.718892079Z         ^
+2025-10-01T21:32:05.718894879Z 
+2025-10-01T21:32:05.718897279Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:32:05.718900179Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:32:05.718902679Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:32:05.718905179Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:32:05.718907879Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:32:05.718910179Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:32:05.718912479Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:32:05.718914779Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:32:05.718916979Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:32:05.718919179Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:32:05.718921379Z }
+2025-10-01T21:32:05.718923479Z 
+2025-10-01T21:32:05.718925579Z Node.js v20.19.3
+2025-10-01T21:32:05.718927779Z npm http fetch GET 200 https://registry.npmjs.org/npm 3698ms
+2025-10-01T21:32:05.718929979Z npm notice
+2025-10-01T21:32:05.718931979Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:32:05.833370012Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:32:05.833403512Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:32:05.833406912Z npm notice
+
+2025-10-01T21:32:23.709739753Z    _____                               
+2025-10-01T21:32:23.709918355Z   /  _  \ __________ _________   ____  
+2025-10-01T21:32:23.709923655Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:32:23.709926355Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:32:23.709928955Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:32:23.709960655Z         \/      \/                  \/ 
+2025-10-01T21:32:23.709963455Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:32:23.709966055Z 
+2025-10-01T21:32:23.709968655Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:32:23.709971155Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:32:23.709973655Z NodeJS Version : v20.19.3
+2025-10-01T21:32:23.709976155Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:32:23.709978755Z 
+2025-10-01T21:32:37.541430373Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:32:37.578154950Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:32:37.664351135Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:32:59.412901305Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:32:59.568028674Z 4 added, 0 removed; done.
+2025-10-01T21:32:59.568059074Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:32:59.598149598Z done.
+2025-10-01T21:32:59.673031703Z CA certificates copied and updated successfully.
+2025-10-01T21:32:59.912879883Z Starting periodic command scheduler: cron.
+2025-10-01T21:32:59.955230339Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:32:59.961613108Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:32:59.962203414Z Build Operation ID: 4b947151-596d-4f4e-b747-45ee860603c6
+2025-10-01T21:33:00.263710557Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:33:00.272593053Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:33:00.311533672Z Running #!/bin/sh
+2025-10-01T21:33:00.311597973Z 
+2025-10-01T21:33:00.311603873Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:33:00.311607873Z cd "/home/site/wwwroot"
+2025-10-01T21:33:00.311611273Z 
+2025-10-01T21:33:00.311614673Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:33:00.311618173Z if [ -z "$PORT" ]; then
+2025-10-01T21:33:00.311622373Z 		export PORT=8080
+2025-10-01T21:33:00.311626073Z fi
+2025-10-01T21:33:00.311629273Z 
+2025-10-01T21:33:00.322050085Z npm start
+2025-10-01T21:33:02.295169511Z npm info using npm@10.9.2
+2025-10-01T21:33:02.312762600Z npm info using node@v20.19.3
+2025-10-01T21:33:06.583990248Z 
+2025-10-01T21:33:06.584080249Z > lawadvisor@0.1.0 start
+2025-10-01T21:33:06.584086749Z > node dist/app.js
+2025-10-01T21:33:06.584090049Z 
+2025-10-01T21:33:07.292475671Z node:internal/modules/esm/resolve:873
+2025-10-01T21:33:07.292547072Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:33:07.293258776Z         ^
+2025-10-01T21:33:07.293266376Z 
+2025-10-01T21:33:07.293270276Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:33:07.293274176Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:33:07.293277976Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:33:07.293281676Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:33:07.293285376Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:33:07.293289076Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:33:07.293292676Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:33:07.293296276Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:33:07.293299876Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:33:07.293738379Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:33:07.293744679Z }
+2025-10-01T21:33:07.302989038Z 
+2025-10-01T21:33:07.303005138Z Node.js v20.19.3
+2025-10-01T21:33:07.391237596Z npm http fetch GET 200 https://registry.npmjs.org/npm 1158ms
+2025-10-01T21:33:07.419852077Z npm notice
+2025-10-01T21:33:07.419899277Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:33:07.419904577Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:33:07.419908177Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:33:07.419911377Z npm notice
+
+2025-10-01T21:33:16.062804480Z    _____                               
+2025-10-01T21:33:16.062860980Z   /  _  \ __________ _________   ____  
+2025-10-01T21:33:16.062874781Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:33:16.062877981Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:33:16.062880881Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:33:16.062883981Z         \/      \/                  \/ 
+2025-10-01T21:33:16.062886581Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:33:16.062889181Z 
+2025-10-01T21:33:16.062907581Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:33:16.062910081Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:33:16.062912681Z NodeJS Version : v20.19.3
+2025-10-01T21:33:16.062915181Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:33:16.062917881Z 
+2025-10-01T21:33:19.764025445Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:33:19.778121290Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:33:19.823056152Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:33:31.233667571Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:33:31.280269461Z 4 added, 0 removed; done.
+2025-10-01T21:33:31.281070470Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:33:31.299992269Z done.
+2025-10-01T21:33:31.357912279Z CA certificates copied and updated successfully.
+2025-10-01T21:33:31.817079015Z Starting periodic command scheduler: cron.
+2025-10-01T21:33:31.817131416Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:33:31.817136716Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:33:31.817140116Z Build Operation ID: 84878fb6-60a0-4368-b212-9ac3eef786eb
+2025-10-01T21:33:32.183307672Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:33:32.212630881Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:33:32.270925795Z Running #!/bin/sh
+2025-10-01T21:33:32.276503054Z 
+2025-10-01T21:33:32.276508254Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:33:32.276512354Z cd "/home/site/wwwroot"
+2025-10-01T21:33:32.276515654Z 
+2025-10-01T21:33:32.276518754Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:33:32.276522054Z if [ -z "$PORT" ]; then
+2025-10-01T21:33:32.276525454Z 		export PORT=8080
+2025-10-01T21:33:32.276528854Z fi
+2025-10-01T21:33:32.276531954Z 
+2025-10-01T21:33:32.277133060Z npm start
+2025-10-01T21:33:34.126284236Z npm info using npm@10.9.2
+2025-10-01T21:33:34.146782851Z npm info using node@v20.19.3
+2025-10-01T21:33:49.688469169Z 
+2025-10-01T21:33:49.812810544Z > lawadvisor@0.1.0 start
+2025-10-01T21:33:49.812832344Z > node dist/app.js
+2025-10-01T21:33:49.812836444Z 
+2025-10-01T21:33:53.311909526Z node:internal/modules/esm/resolve:873
+2025-10-01T21:33:53.311964827Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:33:53.311990927Z         ^
+2025-10-01T21:33:53.311994327Z 
+2025-10-01T21:33:53.311997627Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:33:53.312001327Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:33:53.312005127Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:33:53.312008527Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:33:53.312012027Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:33:53.312015528Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:33:53.312018828Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:33:53.312022128Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:33:53.312025428Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:33:53.312028728Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:33:53.312032028Z }
+2025-10-01T21:33:53.339959414Z 
+2025-10-01T21:33:53.339991914Z Node.js v20.19.3
+2025-10-01T21:33:53.416732301Z npm http fetch GET 200 https://registry.npmjs.org/npm 5215ms
+2025-10-01T21:33:53.523942201Z npm notice
+2025-10-01T21:33:53.523970901Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:33:53.523976301Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:33:53.523980401Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:33:53.523984001Z npm notice
+
+2025-10-01T21:34:19.379711605Z    _____                               
+2025-10-01T21:34:19.379775805Z   /  _  \ __________ _________   ____  
+2025-10-01T21:34:19.379780606Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:34:19.379783306Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:34:19.379785806Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:34:19.379788706Z         \/      \/                  \/ 
+2025-10-01T21:34:19.379791106Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:34:19.379793606Z 
+2025-10-01T21:34:19.379795806Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:34:19.379804306Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:34:19.379806606Z NodeJS Version : v20.19.3
+2025-10-01T21:34:19.379808906Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:34:19.379811406Z 
+2025-10-01T21:34:28.192497566Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:34:28.239975352Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:34:28.355193034Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:35:00.384240711Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:35:00.462444775Z 4 added, 0 removed; done.
+2025-10-01T21:35:00.470574265Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:35:00.470599065Z done.
+2025-10-01T21:35:00.509048690Z CA certificates copied and updated successfully.
+2025-10-01T21:35:00.894112946Z Starting periodic command scheduler: cron.
+2025-10-01T21:35:01.394189974Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:35:01.508697339Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:35:01.508730940Z Build Operation ID: fcd8bcf9-cf64-46f6-80ca-194d5cc97689
+2025-10-01T21:35:05.029703956Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:35:05.039032559Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:35:05.275638775Z Running #!/bin/sh
+2025-10-01T21:35:05.275687475Z 
+2025-10-01T21:35:05.275692475Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:35:05.275713875Z cd "/home/site/wwwroot"
+2025-10-01T21:35:05.275717775Z 
+2025-10-01T21:35:05.275721475Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:35:05.275725175Z if [ -z "$PORT" ]; then
+2025-10-01T21:35:05.275728676Z 		export PORT=8080
+2025-10-01T21:35:05.275749876Z fi
+2025-10-01T21:35:05.275753376Z 
+2025-10-01T21:35:05.275756876Z npm start
+2025-10-01T21:35:09.731577265Z npm info using npm@10.9.2
+2025-10-01T21:35:09.732406473Z npm info using node@v20.19.3
+2025-10-01T21:35:16.230646380Z 
+2025-10-01T21:35:16.230689381Z > lawadvisor@0.1.0 start
+2025-10-01T21:35:16.230695181Z > node dist/app.js
+2025-10-01T21:35:16.230699081Z 
+2025-10-01T21:35:17.330197801Z node:internal/modules/esm/resolve:873
+2025-10-01T21:35:17.330239902Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:35:17.330245502Z         ^
+2025-10-01T21:35:17.330248802Z 
+2025-10-01T21:35:17.330252202Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:35:17.330255702Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:35:17.330259002Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:35:17.330262302Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:35:17.330265702Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:35:17.330268902Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:35:17.330272102Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:35:17.330275202Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:35:17.330278502Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:35:17.330281602Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:35:17.330284802Z }
+2025-10-01T21:35:17.330287802Z 
+2025-10-01T21:35:17.330291202Z Node.js v20.19.3
+2025-10-01T21:35:17.502104174Z npm http fetch GET 200 https://registry.npmjs.org/npm 1969ms
+2025-10-01T21:35:17.633841686Z npm notice
+2025-10-01T21:35:17.633868387Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:35:17.633873387Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:35:17.633877387Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:35:17.633880587Z npm notice
+
+2025-10-01T21:37:50.385989479Z    _____                               
+2025-10-01T21:37:50.386069079Z   /  _  \ __________ _________   ____  
+2025-10-01T21:37:50.386074379Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:37:50.386077480Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:37:50.386080380Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:37:50.386083480Z         \/      \/                  \/ 
+2025-10-01T21:37:50.386086180Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:37:50.386088880Z 
+2025-10-01T21:37:50.386091280Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:37:50.386093880Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:37:50.386096380Z NodeJS Version : v20.19.3
+2025-10-01T21:37:50.386099080Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:37:50.386101680Z 
+2025-10-01T21:37:56.242738407Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:37:56.274210819Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:37:56.331612788Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:38:11.673003085Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:38:11.719582745Z 4 added, 0 removed; done.
+2025-10-01T21:38:11.720661256Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:38:11.728717035Z done.
+2025-10-01T21:38:11.766450408Z CA certificates copied and updated successfully.
+2025-10-01T21:38:11.921192436Z Starting periodic command scheduler: cron.
+2025-10-01T21:38:12.635665594Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:38:12.635728494Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:38:12.635732294Z Build Operation ID: d2269acc-433c-407f-a3d9-56a0dd4756b1
+2025-10-01T21:38:13.137571151Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:38:13.156243536Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:38:13.213995606Z Running #!/bin/sh
+2025-10-01T21:38:13.214046807Z 
+2025-10-01T21:38:13.214050407Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:38:13.214053307Z cd "/home/site/wwwroot"
+2025-10-01T21:38:13.214055607Z 
+2025-10-01T21:38:13.214057707Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:38:13.214353610Z if [ -z "$PORT" ]; then
+2025-10-01T21:38:13.214356710Z 		export PORT=8080
+2025-10-01T21:38:13.214359110Z fi
+2025-10-01T21:38:13.214361010Z 
+2025-10-01T21:38:13.233535199Z npm start
+2025-10-01T21:38:14.958737636Z npm info using npm@10.9.2
+2025-10-01T21:38:14.965672804Z npm info using node@v20.19.3
+2025-10-01T21:38:20.033142646Z 
+2025-10-01T21:38:20.033186547Z > lawadvisor@0.1.0 start
+2025-10-01T21:38:20.033190647Z > node dist/app.js
+2025-10-01T21:38:20.033193247Z 
+2025-10-01T21:38:21.124495224Z node:internal/modules/esm/resolve:873
+2025-10-01T21:38:21.124531924Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:38:21.124557824Z         ^
+2025-10-01T21:38:21.124561224Z 
+2025-10-01T21:38:21.124564524Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:38:21.124568224Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:38:21.124571624Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:38:21.124575024Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:38:21.124578424Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:38:21.124581624Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:38:21.124585324Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:38:21.124588625Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:38:21.124591825Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:38:21.124595125Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:38:21.124598325Z }
+2025-10-01T21:38:21.124601425Z 
+2025-10-01T21:38:21.124604525Z Node.js v20.19.3
+2025-10-01T21:38:21.183178803Z npm http fetch GET 200 https://registry.npmjs.org/npm 2130ms
+2025-10-01T21:38:21.229694062Z npm notice
+2025-10-01T21:38:21.230520671Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:38:21.230527271Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:38:21.230531171Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:38:21.230534971Z npm notice
+
+2025-10-01T21:41:11.365099315Z    _____                               
+2025-10-01T21:41:11.381384987Z   /  _  \ __________ _________   ____  
+2025-10-01T21:41:11.381407688Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:41:11.381411288Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:41:11.381414288Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:41:11.381417188Z         \/      \/                  \/ 
+2025-10-01T21:41:11.381419888Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:41:11.381422388Z 
+2025-10-01T21:41:11.381425088Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:41:11.381427588Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:41:11.382510999Z NodeJS Version : v20.19.3
+2025-10-01T21:41:11.382516999Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:41:11.382519899Z 
+2025-10-01T21:41:15.724624982Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:41:15.780814975Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:41:15.830692702Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:41:28.658477916Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:41:28.697913648Z 4 added, 0 removed; done.
+2025-10-01T21:41:28.704727405Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:41:28.714834690Z done.
+2025-10-01T21:41:28.735325063Z CA certificates copied and updated successfully.
+2025-10-01T21:41:28.968247723Z Starting periodic command scheduler: cron.
+2025-10-01T21:41:29.295225775Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:41:29.295368976Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:41:29.295392776Z Build Operation ID: 07e202ce-e30a-4774-961c-079c145fdf50
+2025-10-01T21:41:29.892026597Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:41:29.895977730Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:41:29.924112967Z Running #!/bin/sh
+2025-10-01T21:41:29.924137767Z 
+2025-10-01T21:41:29.924141467Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:41:29.924144367Z cd "/home/site/wwwroot"
+2025-10-01T21:41:29.924146967Z 
+2025-10-01T21:41:29.924149367Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:41:29.924151967Z if [ -z "$PORT" ]; then
+2025-10-01T21:41:29.924154867Z 		export PORT=8080
+2025-10-01T21:41:29.924157767Z fi
+2025-10-01T21:41:29.924160067Z 
+2025-10-01T21:41:29.932312536Z npm start
+2025-10-01T21:41:31.649673926Z npm info using npm@10.9.2
+2025-10-01T21:41:31.677173113Z npm info using node@v20.19.3
+2025-10-01T21:41:35.815993283Z 
+2025-10-01T21:41:35.816031582Z > lawadvisor@0.1.0 start
+2025-10-01T21:41:35.816036482Z > node dist/app.js
+2025-10-01T21:41:35.816038882Z 
+2025-10-01T21:41:36.899442065Z node:internal/modules/esm/resolve:873
+2025-10-01T21:41:36.900838354Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:41:36.900849554Z         ^
+2025-10-01T21:41:36.900852854Z 
+2025-10-01T21:41:36.900855654Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:41:36.900858754Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:41:36.900861454Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:41:36.900864254Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:41:36.900866954Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:41:36.900869654Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:41:36.900872354Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:41:36.900874954Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:41:36.900877554Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:41:36.900880354Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:41:36.900882954Z }
+2025-10-01T21:41:36.900885354Z 
+2025-10-01T21:41:36.900887954Z Node.js v20.19.3
+2025-10-01T21:41:36.995652235Z npm http fetch GET 200 https://registry.npmjs.org/npm 1212ms
+2025-10-01T21:41:36.995681035Z npm notice
+2025-10-01T21:41:36.995684735Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:41:36.995688235Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:41:36.995691235Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:41:36.995693835Z npm notice
+
+2025-10-01T21:44:34.434796769Z    _____                               
+2025-10-01T21:44:34.434870370Z   /  _  \ __________ _________   ____  
+2025-10-01T21:44:34.434875270Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2025-10-01T21:44:34.434878170Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2025-10-01T21:44:34.434880770Z \____|__  /_____ \____/ |__|    \___  >
+2025-10-01T21:44:34.434883770Z         \/      \/                  \/ 
+2025-10-01T21:44:34.434886370Z A P P   S E R V I C E   O N   L I N U X
+2025-10-01T21:44:34.434888770Z 
+2025-10-01T21:44:34.434891170Z Documentation: http://aka.ms/webapp-linux
+2025-10-01T21:44:34.434893570Z NodeJS quickstart: https://aka.ms/node-qs
+2025-10-01T21:44:34.434895970Z NodeJS Version : v20.19.3
+2025-10-01T21:44:34.434898470Z Note: Any data outside '/home' is not persisted
+2025-10-01T21:44:34.434900970Z 
+2025-10-01T21:44:43.528189422Z Starting OpenBSD Secure Shell server: sshd.
+2025-10-01T21:44:43.556375685Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2025-10-01T21:44:43.598238976Z Updating certificates in /etc/ssl/certs...
+2025-10-01T21:44:56.896648823Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-10-01T21:44:56.992602752Z 4 added, 0 removed; done.
+2025-10-01T21:44:57.001292046Z Running hooks in /etc/ca-certificates/update.d...
+2025-10-01T21:44:57.029844352Z done.
+2025-10-01T21:44:57.068961371Z CA certificates copied and updated successfully.
+2025-10-01T21:44:57.351185499Z Starting periodic command scheduler: cron.
+2025-10-01T21:44:57.667977497Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2025-10-01T21:44:57.668030897Z Could not find operation ID in manifest. Generating an operation id...
+2025-10-01T21:44:57.668036298Z Build Operation ID: 4541259a-4960-4874-b3e9-0640da7dbe09
+2025-10-01T21:44:57.977703819Z Environment Variables for Application Insight's IPA Codeless Configuration exists..
+2025-10-01T21:44:58.003956101Z Writing output script to '/opt/startup/startup.sh'
+2025-10-01T21:44:58.034946833Z Running #!/bin/sh
+2025-10-01T21:44:58.035110235Z 
+2025-10-01T21:44:58.035116035Z # Enter the source directory to make sure the script runs where the user expects
+2025-10-01T21:44:58.035120135Z cd "/home/site/wwwroot"
+2025-10-01T21:44:58.035123835Z 
+2025-10-01T21:44:58.035127335Z export NODE_PATH=/usr/local/lib/node_modules:$NODE_PATH
+2025-10-01T21:44:58.035131035Z if [ -z "$PORT" ]; then
+2025-10-01T21:44:58.035134835Z 		export PORT=8080
+2025-10-01T21:44:58.035138635Z fi
+2025-10-01T21:44:58.035142035Z 
+2025-10-01T21:44:58.035145435Z npm start
+2025-10-01T21:45:00.145888277Z npm info using npm@10.9.2
+2025-10-01T21:45:00.155584881Z npm info using node@v20.19.3
+2025-10-01T21:45:07.214498379Z 
+2025-10-01T21:45:07.214527879Z > lawadvisor@0.1.0 start
+2025-10-01T21:45:07.214532279Z > node dist/app.js
+2025-10-01T21:45:07.214534880Z 
+2025-10-01T21:45:08.289129191Z node:internal/modules/esm/resolve:873
+2025-10-01T21:45:08.289157292Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+2025-10-01T21:45:08.289172892Z         ^
+2025-10-01T21:45:08.289185292Z 
+2025-10-01T21:45:08.289188892Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'cors' imported from /home/site/wwwroot/dist/app.js
+2025-10-01T21:45:08.289199792Z     at packageResolve (node:internal/modules/esm/resolve:873:9)
+2025-10-01T21:45:08.289202492Z     at moduleResolve (node:internal/modules/esm/resolve:946:18)
+2025-10-01T21:45:08.289205292Z     at defaultResolve (node:internal/modules/esm/resolve:1188:11)
+2025-10-01T21:45:08.289207992Z     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:642:12)
+2025-10-01T21:45:08.289210892Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:591:25)
+2025-10-01T21:45:08.289213492Z     at ModuleLoader.resolve (node:internal/modules/esm/loader:574:38)
+2025-10-01T21:45:08.289216192Z     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:236:38)
+2025-10-01T21:45:08.289218792Z     at ModuleJob._link (node:internal/modules/esm/module_job:130:49) {
+2025-10-01T21:45:08.289221292Z   code: 'ERR_MODULE_NOT_FOUND'
+2025-10-01T21:45:08.289223792Z }
+2025-10-01T21:45:08.343878188Z 
+2025-10-01T21:45:08.343902088Z Node.js v20.19.3
+2025-10-01T21:45:08.402312125Z npm http fetch GET 200 https://registry.npmjs.org/npm 1898ms
+2025-10-01T21:45:08.448729331Z npm notice
+2025-10-01T21:45:08.448755331Z npm notice New major version of npm available! 10.9.2 -> 11.6.1
+2025-10-01T21:45:08.448759731Z npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.6.1
+2025-10-01T21:45:08.448762531Z npm notice To update run: npm install -g npm@11.6.1
+2025-10-01T21:45:08.448765131Z npm notice
+

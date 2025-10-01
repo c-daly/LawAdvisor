@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legislative Insights – OpenStates Workbench</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: #eef2ff;
+        color: #111827;
+        min-height: 100vh;
+      }
+
+      header {
+        background: linear-gradient(130deg, #1f2937, #3b82f6);
+        color: white;
+        padding: 2.5rem 1rem 3rem;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 2.75rem);
+      }
+
+      header p {
+        margin: 0.75rem auto 0;
+        max-width: 640px;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      main {
+        max-width: 1100px;
+        margin: -3.5rem auto 3rem;
+        padding: 2.75rem 2.5rem;
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 30px 70px rgba(30, 64, 175, 0.18);
+        display: grid;
+        gap: 2rem;
+      }
+
+      .tab-bar {
+        display: flex;
+        gap: 0.75rem;
+        background: #edf2ff;
+        padding: 0.5rem;
+        border-radius: 999px;
+        width: fit-content;
+        margin: 0 auto;
+      }
+
+      .tab-bar button {
+        border: none;
+        background: transparent;
+        padding: 0.65rem 1.75rem;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #1f2937;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab-bar button.active {
+        background: white;
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);
+        color: #1d4ed8;
+      }
+
+      .panel {
+        display: none;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .panel.active {
+        display: flex;
+      }
+
+      form {
+        display: grid;
+        gap: 1.5rem;
+        background: #f9fafb;
+        padding: 1.8rem;
+        border-radius: 18px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #1f2937;
+      }
+
+      label small {
+        font-weight: 500;
+        color: #6b7280;
+        margin-top: 0.35rem;
+      }
+
+      input,
+      select {
+        margin-top: 0.45rem;
+        padding: 0.65rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        font-size: 1rem;
+        background: #ffffff;
+        color: #111827;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+
+      button[type='submit'],
+      .pagination-controls button {
+        justify-self: start;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 999px;
+        padding: 0.75rem 1.9rem;
+        font-size: 1rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button[type='submit']:hover,
+      .pagination-controls button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 30px rgba(37, 99, 235, 0.22);
+      }
+
+      button[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .panel-content {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+        gap: 1.75rem;
+      }
+
+      .results-column {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .detail-card {
+        background: #f8fafc;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+      }
+
+      .detail-card h3 {
+        margin: 0;
+        font-size: 1.35rem;
+        color: #1e293b;
+      }
+
+      .detail-card ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.1rem;
+        color: #475569;
+        line-height: 1.45;
+      }
+
+      .detail-card li + li {
+        margin-top: 0.35rem;
+      }
+
+      .card-grid {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 1.35rem 1.5rem;
+        background: #ffffff;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        color: #0f172a;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        color: #475569;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        background: rgba(37, 99, 235, 0.13);
+        color: #1d4ed8;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+      }
+
+      .card button {
+        justify-self: start;
+        padding: 0.55rem 1.3rem;
+        border-radius: 10px;
+        background: #1d4ed8;
+        font-size: 0.92rem;
+        box-shadow: none;
+      }
+
+      .card button:hover {
+        box-shadow: 0 12px 24px rgba(29, 78, 216, 0.25);
+      }
+
+      .status-text {
+        font-size: 0.95rem;
+        color: #6b7280;
+      }
+
+      .pagination-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 1rem;
+      }
+
+      .pagination-controls span {
+        font-weight: 600;
+        color: #1f2937;
+      }
+
+      @media (max-width: 960px) {
+        main {
+          margin: -2.5rem 1.1rem 2.5rem;
+          padding: 2.2rem 1.6rem;
+        }
+
+        .panel-content {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-card {
+          order: -1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        form {
+          padding: 1.35rem;
+        }
+
+        .tab-bar {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .tab-bar button {
+          flex: 1;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Legislative Insights Workbench</h1>
+      <p>
+        Search, filter, and inspect bills and lawmakers from the OpenStates API without leaving your browser.
+      </p>
+    </header>
+    <main>
+      <nav class="tab-bar" role="tablist" aria-label="Data views">
+        <button class="tab-button active" role="tab" aria-selected="true" data-panel="bills">
+          Bills explorer
+        </button>
+        <button class="tab-button" role="tab" aria-selected="false" data-panel="people">
+          People directory
+        </button>
+      </nav>
+
+      <section id="panel-bills" class="panel active" role="tabpanel" aria-labelledby="Bills explorer">
+        <form id="billForm">
+          <div class="field-grid">
+            <label>
+              Jurisdiction
+              <input name="jurisdiction" type="text" placeholder="e.g. California" required />
+            </label>
+            <label>
+              Session
+              <input name="session" type="text" placeholder="e.g. 2023" />
+            </label>
+            <label>
+              Search text
+              <input name="search" type="text" placeholder="Bill title or keywords" />
+            </label>
+            <label>
+              Updated since
+              <input name="updatedSince" type="date" />
+            </label>
+          </div>
+          <div class="field-grid">
+            <label>
+              Classification
+              <select name="classification" multiple size="5">
+                <option value="bill" selected>Bill</option>
+                <option value="resolution">Resolution</option>
+                <option value="concurrent resolution">Concurrent resolution</option>
+                <option value="joint resolution">Joint resolution</option>
+                <option value="memorial">Memorial</option>
+              </select>
+              <small>Hold Ctrl/⌘ to select more than one</small>
+            </label>
+            <label>
+              Results per page
+              <input name="perPage" type="number" min="1" max="50" value="10" />
+            </label>
+          </div>
+          <button type="submit">Fetch bills</button>
+        </form>
+
+        <div class="panel-content">
+          <div class="results-column">
+            <p id="billStatus" class="status-text">Ready to query OpenStates…</p>
+            <div id="billResults" class="card-grid" aria-live="polite"></div>
+            <div id="billPagination" class="pagination-controls" hidden>
+              <button type="button" id="billPrev">Previous</button>
+              <span id="billPageSummary">Page 1</span>
+              <button type="button" id="billNext">Next</button>
+            </div>
+          </div>
+          <aside id="billDetail" class="detail-card" aria-live="polite">
+            <h3>Bill detail</h3>
+            <p>Select a bill to view sponsors, actions, and metadata.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="panel-people" class="panel" role="tabpanel" aria-labelledby="People directory">
+        <form id="peopleForm">
+          <div class="field-grid">
+            <label>
+              Name
+              <input name="name" type="text" placeholder="Legislator name" />
+            </label>
+            <label>
+              Jurisdiction
+              <input name="jurisdiction" type="text" placeholder="e.g. California" />
+            </label>
+            <label>
+              Party
+              <input name="party" type="text" placeholder="e.g. Democratic" />
+            </label>
+            <label>
+              District
+              <input name="district" type="text" placeholder="e.g. 10" />
+            </label>
+            <label>
+              Chamber
+              <select name="chamber">
+                <option value="">Any chamber</option>
+                <option value="upper">Upper</option>
+                <option value="lower">Lower</option>
+              </select>
+            </label>
+            <label>
+              Results per page
+              <input name="perPage" type="number" min="1" max="50" value="10" />
+            </label>
+          </div>
+          <button type="submit">Search people</button>
+        </form>
+
+        <p id="peopleStatus" class="status-text">Provide any combination of filters to look up legislators.</p>
+        <div id="peopleResults" class="card-grid" aria-live="polite"></div>
+        <div id="peoplePagination" class="pagination-controls" hidden>
+          <button type="button" id="peoplePrev">Previous</button>
+          <span id="peoplePageSummary">Page 1</span>
+          <button type="button" id="peopleNext">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const panels = document.querySelectorAll('.panel');
+      const tabButtons = document.querySelectorAll('.tab-button');
+
+      tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const target = button.dataset.panel;
+          tabButtons.forEach((btn) => {
+            const isActive = btn === button;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `panel-${target}`);
+          });
+        });
+      });
+
+      const billForm = document.getElementById('billForm');
+      const billStatus = document.getElementById('billStatus');
+      const billResults = document.getElementById('billResults');
+      const billDetail = document.getElementById('billDetail');
+      const billPagination = document.getElementById('billPagination');
+      const billPrev = document.getElementById('billPrev');
+      const billNext = document.getElementById('billNext');
+      const billPageSummary = document.getElementById('billPageSummary');
+
+      const peopleForm = document.getElementById('peopleForm');
+      const peopleStatus = document.getElementById('peopleStatus');
+      const peopleResults = document.getElementById('peopleResults');
+      const peoplePagination = document.getElementById('peoplePagination');
+      const peoplePrev = document.getElementById('peoplePrev');
+      const peopleNext = document.getElementById('peopleNext');
+      const peoplePageSummary = document.getElementById('peoplePageSummary');
+
+      const billState = {
+        page: 1,
+        perPage: 10,
+        lastPayload: null,
+      };
+
+      const peopleState = {
+        page: 1,
+        perPage: 10,
+        lastPayload: null,
+      };
+
+      billForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        billState.page = 1;
+        loadBills();
+      });
+
+      peopleForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        peopleState.page = 1;
+        loadPeople();
+      });
+
+      billPrev.addEventListener('click', () => {
+        if (billState.page > 1) {
+          billState.page -= 1;
+          loadBills();
+        }
+      });
+
+      billNext.addEventListener('click', () => {
+        if (billState.lastPayload?.pagination?.maxPage) {
+          if (billState.page < billState.lastPayload.pagination.maxPage) {
+            billState.page += 1;
+            loadBills();
+          }
+        } else {
+          billState.page += 1;
+          loadBills();
+        }
+      });
+
+      peoplePrev.addEventListener('click', () => {
+        if (peopleState.page > 1) {
+          peopleState.page -= 1;
+          loadPeople();
+        }
+      });
+
+      peopleNext.addEventListener('click', () => {
+        if (peopleState.lastPayload?.pagination?.maxPage) {
+          if (peopleState.page < peopleState.lastPayload.pagination.maxPage) {
+            peopleState.page += 1;
+            loadPeople();
+          }
+        } else {
+          peopleState.page += 1;
+          loadPeople();
+        }
+      });
+
+      async function loadBills() {
+        const formData = new FormData(billForm);
+        const query = new URLSearchParams();
+
+        formData.getAll('classification').forEach((value) => {
+          if (value) query.append('classification', value.toString());
+        });
+
+        ['jurisdiction', 'session', 'search', 'updatedSince'].forEach((field) => {
+          const value = formData.get(field);
+          if (value) query.set(field, value.toString().trim());
+        });
+
+        const perPageValue = Number(formData.get('perPage'));
+        if (Number.isFinite(perPageValue) && perPageValue > 0) {
+          billState.perPage = Math.min(Math.max(Math.floor(perPageValue), 1), 50);
+        }
+
+        query.set('perPage', billState.perPage.toString());
+        query.set('page', billState.page.toString());
+
+        billStatus.textContent = 'Fetching bills from OpenStates…';
+        billResults.innerHTML = '';
+        billPagination.hidden = true;
+
+        try {
+          const payload = await fetchJson(`/api/bills?${query.toString()}`);
+          billState.lastPayload = payload;
+
+          if (!payload.results.length) {
+            billStatus.textContent = 'No bills matched that request. Try broadening your filters.';
+            return;
+          }
+
+          billStatus.textContent = formatBillStatus(payload.pagination);
+          renderBillResults(payload.results);
+          updateBillPagination(payload.pagination);
+        } catch (error) {
+          console.error(error);
+          billStatus.textContent = normalizeError(error);
+        }
+      }
+
+      async function loadBillDetail(billId) {
+        billDetail.innerHTML = '<h3>Bill detail</h3><p>Loading…</p>';
+        try {
+          const detail = await fetchJson(`/api/bills/${encodeURIComponent(billId)}?include=actions&include=sponsorships`);
+          renderBillDetail(detail);
+        } catch (error) {
+          console.error(error);
+          billDetail.innerHTML = `<h3>Bill detail</h3><p>${normalizeError(error)}</p>`;
+        }
+      }
+
+      function renderBillResults(results) {
+        const fragment = document.createDocumentFragment();
+
+        results.forEach((bill) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${bill.identifier ?? 'Unknown'} · ${bill.title ?? 'Untitled'}</h3>
+            <div class="meta">
+              ${bill.jurisdiction ? `<span class="badge">${bill.jurisdiction}</span>` : ''}
+              ${bill.session ? `<span>Session: ${bill.session}</span>` : ''}
+              ${bill.classification?.length ? `<span>Type: ${bill.classification.join(', ')}</span>` : ''}
+              ${bill.latestActionDescription ? `<span>Latest action: ${bill.latestActionDescription}</span>` : ''}
+            </div>
+            ${bill.subject?.length ? `<p style="margin:0;color:#334155;">Subjects: ${bill.subject.join(', ')}</p>` : ''}
+          `;
+
+          const detailButton = document.createElement('button');
+          detailButton.type = 'button';
+          detailButton.textContent = 'View detail';
+          detailButton.addEventListener('click', () => loadBillDetail(bill.id));
+          card.appendChild(detailButton);
+
+          if (bill.openstatesUrl) {
+            const link = document.createElement('a');
+            link.href = bill.openstatesUrl;
+            link.target = '_blank';
+            link.rel = 'noreferrer noopener';
+            link.textContent = 'OpenStates profile';
+            link.style.color = '#2563eb';
+            link.style.fontWeight = '600';
+            card.appendChild(link);
+          }
+
+          fragment.appendChild(card);
+        });
+
+        billResults.appendChild(fragment);
+      }
+
+      function renderBillDetail(detail) {
+        const actions = detail.actions
+          .map(
+            (action) => `<li><strong>${action.date ?? 'Unknown date'}:</strong> ${action.description} (${action.organization ?? 'Unknown org'})</li>`
+          )
+          .join('');
+
+        const sponsors = detail.sponsorships
+          .map((sponsor) => `<li>${sponsor.name} ${sponsor.party ? `(${sponsor.party})` : ''} ${sponsor.role ? `– ${sponsor.role}` : ''}</li>`)
+          .join('');
+
+        billDetail.innerHTML = `
+          <h3>${detail.identifier ?? 'Bill'} · ${detail.title ?? 'Untitled'}</h3>
+          <p><strong>Jurisdiction:</strong> ${detail.jurisdiction ?? 'Unknown'}<br />
+          <strong>Session:</strong> ${detail.session ?? 'Unknown'}<br />
+          <strong>Latest action:</strong> ${detail.latestActionDescription ?? 'N/A'}</p>
+          <section>
+            <h4>Recent actions</h4>
+            <ul>${actions || '<li>No actions on record.</li>'}</ul>
+          </section>
+          <section>
+            <h4>Sponsorships</h4>
+            <ul>${sponsors || '<li>No sponsors recorded.</li>'}</ul>
+          </section>
+          ${detail.openstatesUrl ? `<a href="${detail.openstatesUrl}" target="_blank" rel="noreferrer noopener">View on OpenStates</a>` : ''}
+        `;
+      }
+
+      function updateBillPagination(pagination) {
+        if (!pagination) {
+          billPagination.hidden = true;
+          return;
+        }
+
+        billPagination.hidden = false;
+        billPageSummary.textContent = `Page ${pagination.page}${
+          pagination.maxPage ? ` of ${pagination.maxPage}` : ''
+        }${pagination.totalItems ? ` · ${pagination.totalItems} total` : ''}`;
+
+        billPrev.disabled = pagination.page <= 1;
+
+        if (pagination.maxPage) {
+          billNext.disabled = pagination.page >= pagination.maxPage;
+        } else {
+          billNext.disabled = false;
+        }
+      }
+
+      async function loadPeople() {
+        const formData = new FormData(peopleForm);
+        const query = new URLSearchParams();
+
+        ['name', 'jurisdiction', 'party', 'district', 'chamber'].forEach((field) => {
+          const value = formData.get(field);
+          if (value) query.set(field, value.toString().trim());
+        });
+
+        const perPageValue = Number(formData.get('perPage'));
+        if (Number.isFinite(perPageValue) && perPageValue > 0) {
+          peopleState.perPage = Math.min(Math.max(Math.floor(perPageValue), 1), 50);
+        }
+
+        query.set('perPage', peopleState.perPage.toString());
+        query.set('page', peopleState.page.toString());
+
+        peopleStatus.textContent = 'Searching OpenStates people…';
+        peopleResults.innerHTML = '';
+        peoplePagination.hidden = true;
+
+        try {
+          const payload = await fetchJson(`/api/people?${query.toString()}`);
+          peopleState.lastPayload = payload;
+
+          if (!payload.results.length) {
+            peopleStatus.textContent = 'No matches found. Adjust your filters and retry.';
+            return;
+          }
+
+          peopleStatus.textContent = formatPeopleStatus(payload.pagination);
+          renderPeopleResults(payload.results);
+          updatePeoplePagination(payload.pagination);
+        } catch (error) {
+          console.error(error);
+          peopleStatus.textContent = normalizeError(error);
+        }
+      }
+
+      function renderPeopleResults(results) {
+        const fragment = document.createDocumentFragment();
+
+        results.forEach((person) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          card.innerHTML = `
+            <h3>${person.name}</h3>
+            <div class="meta">
+              ${person.jurisdiction ? `<span class="badge">${person.jurisdiction}</span>` : ''}
+              ${person.party ? `<span>Party: ${person.party}</span>` : ''}
+              ${person.currentRole?.title ? `<span>${person.currentRole.title}</span>` : ''}
+              ${person.currentRole?.district ? `<span>District ${person.currentRole.district}</span>` : ''}
+            </div>
+            ${person.email ? `<p>Email: <a href="mailto:${person.email}">${person.email}</a></p>` : ''}
+          `;
+
+          if (person.openstatesUrl) {
+            const link = document.createElement('a');
+            link.href = person.openstatesUrl;
+            link.target = '_blank';
+            link.rel = 'noreferrer noopener';
+            link.textContent = 'OpenStates profile';
+            link.style.color = '#2563eb';
+            link.style.fontWeight = '600';
+            card.appendChild(link);
+          }
+
+          fragment.appendChild(card);
+        });
+
+        peopleResults.appendChild(fragment);
+      }
+
+      function updatePeoplePagination(pagination) {
+        if (!pagination) {
+          peoplePagination.hidden = true;
+          return;
+        }
+
+        peoplePagination.hidden = false;
+        peoplePageSummary.textContent = `Page ${pagination.page}${
+          pagination.maxPage ? ` of ${pagination.maxPage}` : ''
+        }${pagination.totalItems ? ` · ${pagination.totalItems} total` : ''}`;
+
+        peoplePrev.disabled = pagination.page <= 1;
+        if (pagination.maxPage) {
+          peopleNext.disabled = pagination.page >= pagination.maxPage;
+        } else {
+          peopleNext.disabled = false;
+        }
+      }
+
+      async function fetchJson(url) {
+        const response = await fetch(url);
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.message || `Request failed with status ${response.status}`);
+        }
+        return payload;
+      }
+
+      function normalizeError(error) {
+        if (!error) return 'Unexpected error';
+        if (typeof error === 'string') return error;
+        if (error instanceof Error) return error.message;
+        return 'Unexpected error';
+      }
+
+      function formatBillStatus(pagination) {
+        if (!pagination) return 'Showing latest bill results.';
+        const parts = [`Page ${pagination.page}`];
+        if (pagination.maxPage) parts.push(`of ${pagination.maxPage}`);
+        if (pagination.totalItems) parts.push(`(${pagination.totalItems} total)`);
+        return parts.join(' ');
+      }
+
+      function formatPeopleStatus(pagination) {
+        if (!pagination) return 'Showing matching people.';
+        const parts = [`Page ${pagination.page}`];
+        if (pagination.maxPage) parts.push(`of ${pagination.maxPage}`);
+        if (pagination.totalItems) parts.push(`(${pagination.totalItems} total)`);
+        return parts.join(' ');
+      }
+    </script>
+  </body>
+</html>
