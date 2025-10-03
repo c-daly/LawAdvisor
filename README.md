@@ -5,10 +5,15 @@ Connectivity harness for the OpenStates v3 API powering the Legislative Insights
 ## Prerequisites
 
 - Node.js 20+
-- An OpenStates API key stored as `PLURAL_API_KEY` in a local `.env` file
+- An OpenStates API key stored as `OPENSTATES_API_KEY` in a local `.env` file
+- A Gemini API key stored as `GEMINI_API_KEY`
+- (Optional) Override the default Gemini model and API version using `GEMINI_MODEL` and `GEMINI_API_VERSION`
 
 ```
-PLURAL_API_KEY=your-key-here
+OPENSTATES_API_KEY=your-openstates-key
+GEMINI_API_KEY=your-gemini-key
+GEMINI_MODEL=gemini-1.5-pro-latest
+GEMINI_API_VERSION=v1beta
 ```
 
 ## Available scripts
@@ -24,16 +29,17 @@ npm run deploy:azure # Builds and deploys the app to Azure App Service (see belo
 
 ## Tests
 
-Connectivity tests live in `tests/openstates/bills.spec.ts`. They exercise:
+Connectivity tests live in `tests/openstates/bills.spec.ts` and `tests/conversations/gemini.live.spec.ts`. They exercise:
 
 - Fetching recent bills for a jurisdiction with classification filters
 - Handling unauthorized requests (invalid API key)
+- Verifying the configured Gemini model can generate content via the live API
 
-The suite automatically skips if `OPENSTATES_API_KEY` is not provided. The tests hit the live OpenStates API, so expect occasional rate limits; the client retries up to three times with `Retry-After` backoff.
+The suite automatically skips each group if its required API key is missing. Expect occasional rate limits from OpenStates despite the built-in retry policy; Gemini failures—such as an invalid model name or incompatible API version—fail the live spec immediately, with guidance pointing to <https://ai.google.dev/api/rest/generativelanguage/models.list> to confirm supported combinations. When using function calling or tools, keep `GEMINI_API_VERSION` at `v1beta`; the stable `v1` endpoint currently omits tool support and will cause a schema error.
 
 ## Running the dashboard UI
 
-1. Ensure your `.env` file exposes `PLURAL_API_KEY`.
+1. Ensure your `.env` file exposes `OPENSTATES_API_KEY`.
 2. Start the server:
 
 ```bash
@@ -49,10 +55,10 @@ If the API key is missing or invalid, the surface displays an actionable status 
 
 ## Azure deployment automation
 
-With the Azure CLI logged in (`az login`) and `PLURAL_API_KEY` exported locally, you can deploy with a single command:
+With the Azure CLI logged in (`az login`) and `OPENSTATES_API_KEY` exported locally, you can deploy with a single command:
 
 ```bash
-PLURAL_API_KEY=your-openstates-key npm run deploy:azure
+OPENSTATES_API_KEY=your-openstates-key npm run deploy:azure
 ```
 
 The helper script performs the following:
@@ -60,7 +66,7 @@ The helper script performs the following:
 - Installs dependencies, builds the project, and produces a zip payload.
 - Creates (or reuses) the resource group, Linux App Service plan, and Node 20 Web App.
 - Persists the generated Web App name in `.azure/webapp-name` so subsequent runs reuse the same hostname.
-- Sets `PLURAL_API_KEY` and `NODE_ENV=production` as App Service settings.
+- Sets `OPENSTATES_API_KEY` and `NODE_ENV=production` as App Service settings.
 - Deploys the zip bundle via `az webapp deploy` and prints the final site URL.
 
 You can override defaults with environment variables such as `AZURE_RESOURCE_GROUP`, `AZURE_LOCATION`, `AZURE_PLAN_NAME`, or `AZURE_WEBAPP_NAME` before running the script.

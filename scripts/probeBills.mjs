@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 const headers = {
-  'X-API-KEY': process.env.PLURAL_API_KEY,
+  'X-API-KEY': process.env.OPENSTATES_API_KEY,
 };
 
 const listUrl = 'https://v3.openstates.org/bills?jurisdiction=ma&per_page=1';

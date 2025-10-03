@@ -16,11 +16,148 @@
         background: #eef2ff;
         color: #111827;
         min-height: 100vh;
+      .chat-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+        gap: 1.5rem;
       }
 
+      .chat-column {
+        display: grid;
+        gap: 1rem;
+        align-content: start;
+      }
+
+      .chat-log {
+        background: #f8fafc;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        padding: 1.5rem;
+        display: grid;
+        gap: 1.1rem;
+        max-height: 480px;
+        overflow-y: auto;
+      }
+
+      .chat-message {
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+      }
+
+      .chat-message .speaker {
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #475569;
+      }
+
+      .chat-message.user .bubble {
+        background: #2563eb;
+        color: white;
+        justify-self: end;
+      }
+
+      .chat-message.assistant .bubble {
+        background: white;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        color: #111827;
+      }
+
+      .chat-message.error .bubble {
+        background: #fee2e2;
+        border: 1px solid #f87171;
+        color: #991b1b;
+      }
+
+      .chat-message .bubble {
+        border-radius: 18px;
+        padding: 0.9rem 1.1rem;
+        line-height: 1.5;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+        white-space: pre-wrap;
+      }
+
+      .chat-input {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        align-items: end;
+      }
+
+      .chat-input textarea {
+        width: 100%;
+        border-radius: 16px;
+        border: 1px solid #cbd5f5;
+        min-height: 90px;
+        padding: 1rem;
+        font-size: 1rem;
+        resize: vertical;
+        background: #ffffff;
+        color: #1f2937;
+      }
+
+      .tool-list {
+        background: #f9fafb;
+        border-radius: 18px;
+        border: 1px solid #e5e7eb;
+        padding: 1.4rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .tool-list h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        color: #1e293b;
+      }
+
+      .tool-item {
+        border-radius: 14px;
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        background: white;
+        padding: 1rem 1.1rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .tool-item h4 {
+        margin: 0;
+        font-size: 1rem;
+        color: #1d4ed8;
+      }
+
+      .tool-item code {
+        font-size: 0.85rem;
+        color: #334155;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 0.2rem 0.4rem;
+        border-radius: 6px;
+      }
+
+      .provider-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: rgba(59, 130, 246, 0.12);
+        color: #1d4ed8;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+
+      .conversation-status {
+        font-size: 0.92rem;
+        color: #475569;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      
       header {
         background: linear-gradient(130deg, #1f2937, #3b82f6);
-        color: white;
         padding: 2.5rem 1rem 3rem;
         text-align: center;
       }
@@ -91,6 +228,32 @@
         padding: 1.8rem;
         border-radius: 18px;
         border: 1px solid #e5e7eb;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      .link-button {
+        background: none;
+        border: none;
+        color: #2563eb;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        font-size: 0.9rem;
+        text-decoration: underline;
+      }
+
+      .link-button:hover {
+        color: #1d4ed8;
       }
 
       .field-grid {
@@ -322,6 +485,9 @@
         <button class="tab-button" role="tab" aria-selected="false" data-panel="people">
           People directory
         </button>
+        <button class="tab-button" role="tab" aria-selected="false" data-panel="conversation">
+          Conversations
+        </button>
       </nav>
 
       <section id="panel-bills" class="panel active" role="tabpanel" aria-labelledby="Bills explorer">
@@ -424,6 +590,29 @@
           <button type="button" id="peopleNext">Next</button>
         </div>
       </section>
+
+      <section id="panel-conversation" class="panel" role="tabpanel" aria-labelledby="Conversations">
+        <div class="chat-wrapper">
+          <div class="chat-column">
+            <div class="conversation-status">
+              <span class="provider-pill" id="conversationProvider">Gemini connected</span>
+              <span id="conversationStatus">Send a question to begin a new conversation.</span>
+              <button type="button" id="resetConversation" class="link-button">Start over</button>
+            </div>
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+            <form id="chatForm" class="chat-input">
+              <label class="sr-only" for="chatInput">Message</label>
+              <textarea id="chatInput" name="message" placeholder="Ask about legislation, sponsors, or current actions…" required></textarea>
+              <button type="submit">Send</button>
+            </form>
+          </div>
+          <aside class="tool-list" aria-live="polite">
+            <h3>Available tools</h3>
+            <p id="toolStatus" class="status-text">Loading tools…</p>
+            <div id="toolList" class="card-grid"></div>
+          </aside>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -461,6 +650,16 @@
       const peopleNext = document.getElementById('peopleNext');
       const peoplePageSummary = document.getElementById('peoplePageSummary');
 
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatLog = document.getElementById('chatLog');
+  const conversationStatus = document.getElementById('conversationStatus');
+  const conversationProvider = document.getElementById('conversationProvider');
+  const resetConversationButton = document.getElementById('resetConversation');
+  const toolStatus = document.getElementById('toolStatus');
+  const toolList = document.getElementById('toolList');
+  const chatSubmitButton = chatForm.querySelector('button[type="submit"]');
+
       const billState = {
         page: 1,
         perPage: 10,
@@ -471,6 +670,10 @@
         page: 1,
         perPage: 10,
         lastPayload: null,
+      };
+
+      const conversationState = {
+        id: null,
       };
 
       billForm.addEventListener('submit', (event) => {
@@ -484,6 +687,11 @@
         peopleState.page = 1;
         loadPeople();
       });
+
+      chatForm.addEventListener('submit', handleChatSubmit);
+      resetConversationButton.addEventListener('click', resetConversation);
+
+      loadConversationTools();
 
       billPrev.addEventListener('click', () => {
         if (billState.page > 1) {
@@ -758,12 +966,203 @@
         }
       }
 
-      async function fetchJson(url) {
-        const response = await fetch(url);
-        const payload = await response.json();
-        if (!response.ok) {
-          throw new Error(payload.message || `Request failed with status ${response.status}`);
+      async function loadConversationTools() {
+        toolStatus.textContent = 'Loading tools…';
+        toolList.innerHTML = '';
+
+        try {
+          const payload = await fetchJson('/api/conversations/tools');
+          const tools = Array.isArray(payload.tools) ? payload.tools : [];
+
+          if (!tools.length) {
+            toolStatus.textContent = 'No tools are currently registered.';
+            return;
+          }
+
+          toolStatus.textContent = `Gemini can call ${tools.length} tool${tools.length === 1 ? '' : 's'}.`;
+          renderToolList(tools);
+        } catch (error) {
+          const message = normalizeError(error);
+          toolStatus.textContent = message;
         }
+      }
+
+      function renderToolList(tools) {
+        toolList.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        tools.forEach((tool) => {
+          const item = document.createElement('article');
+          item.className = 'tool-item';
+          const schemaMarkup = renderToolSchema(tool.schema);
+          item.innerHTML = `
+            <h4>${tool.name}</h4>
+            <p>${tool.description}</p>
+            ${schemaMarkup}
+          `;
+          fragment.appendChild(item);
+        });
+
+        toolList.appendChild(fragment);
+      }
+
+      function renderToolSchema(schema) {
+        if (!schema || typeof schema !== 'object' || !schema.properties) {
+          return '';
+        }
+
+        const entries = Object.entries(schema.properties).map(([name, definition]) => {
+          const description = definition && typeof definition === 'object' ? definition.description : '';
+          return `<li><code>${name}</code>${description ? ` – ${description}` : ''}</li>`;
+        });
+
+        return entries.length ? `<ul>${entries.join('')}</ul>` : '';
+      }
+
+      async function handleChatSubmit(event) {
+        event.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        appendChatMessage('user', message);
+        chatInput.value = '';
+
+        conversationStatus.textContent = 'Waiting for Gemini…';
+        setChatBusy(true);
+
+        try {
+          const payload = await fetchJson('/api/conversations/message', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              conversationId: conversationState.id,
+              message,
+            }),
+          });
+
+          conversationState.id = payload.conversationId ?? conversationState.id;
+          const provider = payload.provider || 'gemini';
+          conversationProvider.textContent = provider === 'gemini' ? 'Gemini connected' : provider;
+
+          if (Array.isArray(payload.replies) && payload.replies.length) {
+            payload.replies.forEach((reply) => {
+              if (reply?.content) {
+                appendChatMessage('assistant', reply.content);
+              }
+            });
+            conversationStatus.textContent = 'Gemini replied successfully.';
+          } else {
+            appendChatMessage('error', 'Gemini returned no replies.');
+            conversationStatus.textContent = 'Gemini returned no replies.';
+          }
+        } catch (error) {
+          const messageText = normalizeError(error);
+          appendChatMessage('error', messageText);
+          conversationProvider.textContent = 'Gemini unavailable';
+          conversationStatus.textContent = 'Gemini request failed.';
+        } finally {
+          setChatBusy(false);
+        }
+      }
+
+      function resetConversation() {
+        conversationState.id = null;
+        chatLog.innerHTML = '';
+        appendChatMessage('assistant', 'Ask anything about bills or lawmakers. Gemini may call OpenStates tools as needed.');
+        conversationStatus.textContent = 'Send a question to begin a new conversation.';
+        conversationProvider.textContent = 'Gemini ready';
+      }
+
+      function appendChatMessage(role, content) {
+        const messageEl = document.createElement('div');
+        messageEl.className = `chat-message ${role}`;
+
+        const speaker = document.createElement('span');
+        speaker.className = 'speaker';
+        if (role === 'user') {
+          speaker.textContent = 'You';
+        } else if (role === 'assistant') {
+          speaker.textContent = 'Assistant';
+        } else {
+          speaker.textContent = 'System';
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = content;
+
+        messageEl.appendChild(speaker);
+        messageEl.appendChild(bubble);
+        chatLog.appendChild(messageEl);
+
+        scrollChatToBottom();
+      }
+
+      function scrollChatToBottom() {
+        chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: 'smooth' });
+      }
+
+      function setChatBusy(isBusy) {
+        chatSubmitButton.disabled = isBusy;
+        chatInput.disabled = isBusy;
+        chatSubmitButton.textContent = isBusy ? 'Sending…' : 'Send';
+        if (!isBusy) {
+          chatInput.focus();
+        }
+      }
+
+      resetConversation();
+
+      async function fetchJson(url, options) {
+        const fetchOptions = options ? { ...options } : {};
+
+        if (fetchOptions.body && !fetchOptions.headers) {
+          fetchOptions.headers = { 'Content-Type': 'application/json' };
+        }
+
+        const response = await fetch(url, fetchOptions);
+
+        let payload;
+        let rawText;
+        try {
+          const contentType = response.headers.get('content-type') ?? '';
+          if (contentType.includes('application/json')) {
+            payload = await response.json();
+          } else {
+            rawText = await response.text();
+            payload = rawText;
+          }
+        } catch (error) {
+          if (!rawText) {
+            rawText = await response.text().catch(() => '');
+          }
+          if (!response.ok) {
+            throw new Error(rawText || `Request failed with status ${response.status}`);
+          }
+          throw error instanceof Error ? error : new Error('Unexpected response format');
+        }
+
+        if (!response.ok) {
+          const isHtml = typeof rawText === 'string' && rawText.trim().startsWith('<');
+          const fallback = isHtml
+            ? 'Server returned an unexpected HTML response. Check server availability.'
+            : rawText || `Request failed with status ${response.status}`;
+          const message = payload && typeof payload === 'object' && 'message' in payload
+            ? String(payload.message)
+            : fallback;
+          throw new Error(message);
+        }
+
+        if (typeof payload === 'string') {
+          const isHtml = payload.trim().startsWith('<');
+          if (isHtml) {
+            throw new Error('Server returned an unexpected HTML response. Check server availability.');
+          }
+          throw new Error(payload || 'Unexpected response format.');
+        }
+
         return payload;
       }
 

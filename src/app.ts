@@ -14,6 +14,9 @@ import {
   BillAction,
   BillSponsorship,
 } from './clients/openStatesClient.js';
+import { GeminiClient } from './clients/geminiClient.js';
+import { ConversationService } from './services/conversationService.js';
+import { createConversationRouter } from './routes/conversations.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,21 +29,19 @@ const port = Number(process.env.PORT ?? 3000);
 app.use(cors());
 app.use(express.json());
 
-let client: OpenStatesClient | null = null;
+const client = initializeOpenStatesClient();
+const gemini = initializeGeminiClient();
 
-try {
-  client = new OpenStatesClient();
-} catch (error) {
-  const message = error instanceof Error ? error.message : String(error);
-  console.warn('[OpenStates] Client unavailable:', message);
-}
+const conversationService = new ConversationService(client, gemini);
 
 app.get('/api/healthz', (_req, res) => {
   res.json({
     status: 'ok',
-    hasApiKey: Boolean(client),
+    hasApiKey: true,
   });
 });
+
+app.use('/api/conversations', createConversationRouter(conversationService));
 
 app.get('/api/bills', async (req, res) => {
   if (!client) {
@@ -235,4 +236,33 @@ function handleOpenStatesFailure(res: express.Response, error: unknown) {
 
   console.error('[OpenStates] Unexpected failure:', error);
   return res.status(500).json({ message: 'Unexpected server error querying OpenStates.' });
+}
+
+function initializeOpenStatesClient(): OpenStatesClient {
+  try {
+    return new OpenStatesClient();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('[OpenStates] Failed to initialize client:', message);
+    throw error;
+  }
+}
+
+function initializeGeminiClient(): GeminiClient {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    console.error('[Gemini] GEMINI_API_KEY is required to start the server.');
+    process.exit(1);
+  }
+
+  const modelName = process.env.GEMINI_MODEL ?? 'gemini-1.5-pro-latest';
+  const apiVersion = process.env.GEMINI_API_VERSION ?? 'v1beta';
+
+  try {
+    return new GeminiClient(apiKey, modelName, apiVersion);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('[Gemini] Failed to initialize client:', message);
+    throw error;
+  }
 }

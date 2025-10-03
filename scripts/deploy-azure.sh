@@ -46,15 +46,15 @@ az account show >/dev/null || error "Please run 'az login' before executing this
 
 command -v zip >/dev/null || error "zip utility is required."
 
-if [[ -z "${PLURAL_API_KEY:-}" ]] && [[ -f .env ]]; then
+if [[ -z "${OPENSTATES_API_KEY:-}" ]] && [[ -f .env ]]; then
   set -a
   # shellcheck disable=SC1091
   source .env
   set +a
 fi
 
-if [[ -z "${PLURAL_API_KEY:-}" ]]; then
-  error "PLURAL_API_KEY environment variable must be set to configure the OpenStates API key."
+if [[ -z "${OPENSTATES_API_KEY:-}" ]]; then
+  error "OPENSTATES_API_KEY environment variable must be set to configure the OpenStates API key."
 fi
 
 log "Installing dependencies"
@@ -68,7 +68,8 @@ rm -rf "${STAGING_DIR}"
 mkdir -p "${STAGING_DIR}"
 
 cp package.json package-lock.json "${STAGING_DIR}/"
-cp -R dist "${STAGING_DIR}/"
+cp tsconfig.json tsconfig.build.json "${STAGING_DIR}/"
+cp -R dist src "${STAGING_DIR}/"
 if [[ -d public ]]; then
   cp -R public "${STAGING_DIR}/"
 fi
@@ -76,11 +77,16 @@ fi
 log "Installing production dependencies in staging directory"
 npm ci --omit=dev --prefix "${STAGING_DIR}"
 
+# Ensure TypeScript bin is executable in environments where symlinks may not survive packaging
+if [[ -f "${STAGING_DIR}/node_modules/typescript/bin/tsc" ]] && [[ ! -x "${STAGING_DIR}/node_modules/typescript/bin/tsc" ]]; then
+  chmod +x "${STAGING_DIR}/node_modules/typescript/bin/tsc"
+fi
+
 log "Packaging deployment artifact"
 rm -f "$ZIP_PATH"
 (
   cd "${STAGING_DIR}"
-  zip -q -r "$ZIP_PATH" .
+  zip -q -r -y "$ZIP_PATH" .
 )
 
 log "Cleaning deployment staging directory"
@@ -105,7 +111,7 @@ fi
 
 log "Configuring application settings"
 az webapp config appsettings set --name "$WEBAPP_NAME" --resource-group "$RESOURCE_GROUP" \
-  --settings PLURAL_API_KEY="$PLURAL_API_KEY" NODE_ENV=production PORT=3000 WEBSITES_PORT=3000 \
+  --settings OPENSTATES_API_KEY="$OPENSTATES_API_KEY" NODE_ENV=production PORT=3000 WEBSITES_PORT=3000 \
   --only-show-errors >/dev/null
 
 log "Deploying ZIP package"

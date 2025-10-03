@@ -130,9 +130,9 @@ const isBillInclude = (value: unknown): value is BillInclude =>
 export class OpenStatesClient {
   private readonly baseUrl = 'https://v3.openstates.org';
 
-  constructor(private readonly apiKey = process.env.PLURAL_API_KEY ?? '') {
+  constructor(private readonly apiKey = process.env.OPENSTATES_API_KEY ?? '') {
     if (!this.apiKey) {
-      throw new Error('PLURAL_API_KEY is required to initialize OpenStatesClient.');
+      throw new Error('OPENSTATES_API_KEY is required to initialize OpenStatesClient.');
     }
   }
 
@@ -162,7 +162,7 @@ export class OpenStatesClient {
     }
 
     const url = new URL(`${this.baseUrl}/bills/${encodeURIComponent(billId)}`);
-  const safeIncludes = include.filter((item): item is BillInclude => isBillInclude(item));
+    const safeIncludes = include.filter((item): item is BillInclude => isBillInclude(item));
     safeIncludes.forEach((item) => url.searchParams.append('include', item));
 
     const { payload, status } = await this.request(url);

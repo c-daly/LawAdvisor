@@ -4,16 +4,16 @@ import {
   OpenStatesClient,
   OpenStatesError,
   type OpenStatesBillResult,
-} from '../../src/clients/openStatesClient';
+} from '../../src/clients/openStatesClient.js';
 
 config();
 
-const apiKey = process.env.PLURAL_API_KEY;
+const apiKey = process.env.OPENSTATES_API_KEY;
 let baselineBills: OpenStatesBillResult[] = [];
 let connectivityReady = false;
 
 if (!apiKey) {
-  console.warn('PLURAL_API_KEY is not set. Skipping live connectivity test.');
+  console.warn('OPENSTATES_API_KEY is not set. Skipping live connectivity test.');
 } else {
   const handshakeClient = new OpenStatesClient(apiKey);
   const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7)
